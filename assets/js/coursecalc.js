@@ -135,7 +135,7 @@ angular.module('formApp', [
 
   // Post to desired exposed web service.
   $scope.submitForm = function () {
-    var wsUrl = "https://prod-20.eastus.logic.azure.com:443/workflows/a8bed9230a7445338ffbbecaa103ec67/triggers/manual/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tz8jPn70VwbD7XM6aZw6T2gNB_sxAutBWp5I-hKv6cA";
+    var wsUrl = "https://door.taolearning.org/api/form";
 
     console.log("Attempting...");
     var message = "Students: " +$scope.formParams.students + "\r\n Lessons: " +$scope.formParams.lessons + "\r\n Monthly Total: $" +$scope.formParams.monthlyPlanTotal + "\r\n Price Total: $" +$scope.formParams.priceTotal;

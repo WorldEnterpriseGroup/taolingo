@@ -63,6 +63,7 @@
     var honeypot = form.querySelector('[name="_gotcha"]');
     if (honeypot && honeypot.value) return;
 
+    loadRecaptcha();
     var button = form.querySelector('[type="submit"]');
     form.setAttribute('data-formfunnel-busy', '1');
     if (button) button.disabled = true;
@@ -101,9 +102,18 @@
     submit(form);
   }, true);
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadRecaptcha);
-  } else {
+  // reCAPTCHA is only needed when a visitor submits the form, so it is not fetched
+  // while the page loads. It starts on the first sign of a visitor (pointer, key,
+  // touch, scroll or focus), and submit() also starts it if nothing did yet.
+  var WAKE_EVENTS = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'focusin'];
+  var WAKE_OPTIONS = { capture: true, passive: true };
+  function wake() {
+    WAKE_EVENTS.forEach(function (name) {
+      window.removeEventListener(name, wake, WAKE_OPTIONS);
+    });
     loadRecaptcha();
   }
+  WAKE_EVENTS.forEach(function (name) {
+    window.addEventListener(name, wake, WAKE_OPTIONS);
+  });
 })();

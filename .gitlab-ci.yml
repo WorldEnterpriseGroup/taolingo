@@ -7,7 +7,7 @@ workflow:
     - if: $CI_COMMIT_BRANCH == "gh-pages"
 
 check:local-refs:
-  image: node:26.7.0-trixie
+  image: node:26.13.1-trixie
   variables:
     GIT_DEPTH: "0"
   script:

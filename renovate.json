@@ -1,0 +1,6 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Fleet preset: green non-major updates automerge in one weekly MR, majors get their own MR (US-Council/usfellows#9, FocusApiary/infrastructure#1169). The vendored sweetalert2 folder is ignored: its package.json is the upstream library's own developer manifest (gulp, karma, webpack), never installed or built here; the site serves the prebuilt file. Expiry 2027-05-31, or when the vendored copy is replaced by a tracked dependency.",
+  "extends": ["local>FocusApiary/dot-github:renovate-default"],
+  "ignorePaths": ["assets/js/sweetalert2/**"]
+}

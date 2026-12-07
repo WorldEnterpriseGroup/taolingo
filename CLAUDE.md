@@ -2,7 +2,7 @@
 
 _Last verified: 2026-12-06._
 
-TaoLingo is the static website for TaoLingo (English learning), served at taolingo.com from GitHub Pages via the `CNAME` file. Owned by the taolimited team; unit reserve (Commander cmd-reserve). `orbital.yaml` has no owner block yet, so the Admiral assigns the reviewer.
+TaoLingo is the static website for TaoLingo (English learning), served at taolingo.com from GitHub Pages via the `CNAME` file. Owned by the taolimited team, unit reserve. `orbital.yaml` has no owner block yet, so the reviewer is assigned by the owning unit.
 
 ## Build, test, run, ship
 
@@ -16,22 +16,22 @@ TaoLingo is the static website for TaoLingo (English learning), served at taolin
 
 - `index.html`, `404.html`: the two pages. `CNAME`: the custom domain. Never delete or edit `CNAME`.
 - Root-level `styles.*.css`, `main-*.js`, `runtime-*.js`, `polyfills-*.js`, `scripts.*.js`: hashed bundles that `index.html` and `404.html` load. The repo holds no source or build config for them. Do not hand-edit them. Their provenance is unresolved.
-- `assets/`: `css/`, `js/` (jQuery plugins, Bootstrap, owl.carousel, main.js), `img/`, `fonts/`. `assets/js/sweetalert2/` is vendored upstream: its `package.json` is never installed or built, and Renovate ignores it.
+- `assets/`: `css/`, `js/` (jQuery plugins, Bootstrap, owl.carousel, main.js, vendored copies), `img/`, `fonts/`. `index.html` has commented-out `node_modules/` references; never add `node_modules`. `assets/js/vendor/` (jQuery 1.12, Modernizr 2.8) and `assets/js/sweetalert2/` are vendored upstream. The sweetalert2 `package.json` is never installed or built, and Renovate ignores that folder.
 - `plan.md`: an older modernization brief for an agent. Its direct-push steps are superseded by the delivery rule above.
 - `.claude/skills/comfyui/`: image generation (`python3 .claude/skills/comfyui/generate.py`) for new images.
 - Everything in this repo is publicly served on merge. Keep internal, org or client detail out of it.
 
 ## Standing rules (carried over from the old site standards)
 
-- Static files only: no PHP, Python or server code; no dead code or commented-out blocks.
-- New images: AVIF, sized to their display size. Legacy JPG and PNG files remain in the repo and are not yet converted.
-- Keep frameworks and libraries current, except the vendored sweetalert2 copy.
+- The site is static files only: no PHP or server code in it (the ComfyUI generator is a dev tool, not part of the site); no dead code or commented-out blocks.
+- New images: AVIF, sized to their display size. No AVIF exists yet; legacy JPG, PNG and WebP files remain and are not converted.
+- Keep frameworks and libraries current, except the vendored copies (sweetalert2, jQuery, Modernizr).
 
 ## Decisions that bind it
 
 - No ADRs in this repo (no `docs/adr`). `orbital.yaml` (schema v1.2, launch-sequence ADR 0016) declares stack `javascript, shell`, `ui.kit: none`, `protection: []`.
-- `renovate.json` extends the fleet preset `FocusApiary/dot-github:renovate-default`: green non-major updates automerge weekly, majors get their own MR. The sweetalert2 ignore expires 2027-05-31.
+- `renovate.json` extends the fleet's shared Renovate preset: green non-major updates automerge weekly, majors get their own MR. The sweetalert2 ignore expires 2027-05-31.
 
 ## Fleet standards
 
-Fleet standards: `~/.claude/CLAUDE.md`. Ownership statement: hypervoid/hyperharness `src/hyperharness/prompts/ownership.md`. Do not copy either here.
+Fleet standards and the ownership statement live in the fleet's internal docs. Do not copy them here; this file is published.

@@ -16,14 +16,14 @@ TaoLingo is the static website for TaoLingo (English learning), served at taolin
 
 - `index.html`, `404.html`: the two pages. `CNAME`: the custom domain. Never delete or edit `CNAME`.
 - Root-level `styles.*.css`, `main-*.js`, `runtime-*.js`, `polyfills-*.js`, `scripts.*.js`: hashed bundles that `index.html` and `404.html` load. The repo holds no source or build config for them. Do not hand-edit them. Their provenance is unresolved.
-- `assets/`: `css/`, `js/` (jQuery plugins, Bootstrap, owl.carousel, main.js), `img/`, `fonts/`, `vendor/`. `assets/js/sweetalert2/` is vendored upstream: its `package.json` is never installed or built, and Renovate ignores it.
+- `assets/`: `css/`, `js/` (jQuery plugins, Bootstrap, owl.carousel, main.js), `img/`, `fonts/`. `assets/js/sweetalert2/` is vendored upstream: its `package.json` is never installed or built, and Renovate ignores it.
 - `plan.md`: an older modernization brief for an agent. Its direct-push steps are superseded by the delivery rule above.
 - `.claude/skills/comfyui/`: image generation (`python3 .claude/skills/comfyui/generate.py`) for new images.
 - Everything in this repo is publicly served on merge. Keep internal, org or client detail out of it.
 
 ## Standing rules (carried over from the old site standards)
 
-- Static files only: no PHP, Python or server code; no Lorem ipsum; no dead code or commented-out blocks; no external image URLs; commit all images to the repo.
+- Static files only: no PHP, Python or server code; no dead code or commented-out blocks.
 - New images: AVIF, sized to their display size. Legacy JPG and PNG files remain in the repo and are not yet converted.
 - Keep frameworks and libraries current, except the vendored sweetalert2 copy.
 
